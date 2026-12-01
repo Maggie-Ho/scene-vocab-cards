@@ -1,0 +1,4 @@
+interface:
+  display_name: "多语言场景单词卡"
+  short_description: "把英语、法语、日语或韩语词汇做成带图内标注的场景漫画单词卡"
+  default_prompt: "用 $scene-vocab-cards 把我给的词表做成一张场景漫画单词卡，逐词核对词义和读音。"

@@ -1,0 +1,261 @@
+:root {
+  color-scheme: light;
+  --ink: #192d28;
+  --soft-ink: #516358;
+  --accent: #8d3d2e;
+  --paper: #fbf6e9;
+  --rule: #d5cbbb;
+  font-family: "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  background: #e9e3d6;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.study-controls {
+  width: min(calc(100% - 24px), 790px);
+  margin: 24px auto 0;
+  padding: 12px 18px 15px;
+  border: 1px solid #d5cbbb;
+  border-radius: 12px;
+  background: #fbf6e9;
+  color: var(--ink);
+}
+.study-controls legend { padding: 0 5px; font-weight: 700; font-size: 14px; }
+.study-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 20px 2px 0;
+  min-height: 34px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.study-controls input { width: 18px; height: 18px; accent-color: #456f59; }
+.study-controls[hidden] { display: none; }
+.hide-term .comic-term, .hide-reading .comic-reading, .hide-gloss .comic-gloss {
+  visibility: hidden;
+}
+.sheet {
+  width: min(100%, 840px);
+  margin: 24px auto;
+  padding: 42px 46px 46px;
+  background: var(--paper);
+}
+.masthead {
+  padding-top: 13px;
+  border-top: 3px solid var(--ink);
+  margin-bottom: 23px;
+}
+.kicker {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.kicker span + span { margin-inline-start: .6em; }
+h1 {
+  margin: 0;
+  font-size: 46px;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.target-title {
+  margin: 8px 0 0;
+  font: italic 27px/1.15 Georgia, "Times New Roman", serif;
+  color: var(--soft-ink);
+}
+.scene { position: relative; margin: 0; }
+.scene img { display: block; width: 100%; height: auto; }
+.markers {
+  display: grid;
+  grid-template-columns: repeat(var(--panels), minmax(0, 1fr));
+  position: absolute;
+  top: 12px;
+  inset-inline: 0;
+  direction: ltr;
+}
+.marker, .panel-number {
+  font: 700 13px/1 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+.marker {
+  justify-self: start;
+  margin-left: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+}
+.panels {
+  display: grid;
+  grid-template-columns: repeat(var(--panels), minmax(0, 1fr));
+  direction: ltr;
+  margin-top: 17px;
+}
+.panel {
+  min-width: 0;
+  padding-inline: 13px;
+  border-inline-start: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.panel:first-child { border: 0; padding-inline-start: 0; }
+.panel:last-child { padding-inline-end: 0; }
+.panel h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.panel-number { color: var(--accent); }
+.terms { margin: 0; padding: 0; list-style: none; }
+.terms li { margin: 4px 0; font-size: 13px; line-height: 1.45; }
+.term { font-size: 16px; font-weight: 750; }
+.gloss, .reading { margin-inline-start: 5px; color: var(--soft-ink); }
+.example {
+  margin: 12px 0 3px;
+  font: 700 17px/1.33 Georgia, "Times New Roman", serif;
+}
+.translation { margin: 0; color: var(--soft-ink); font-size: 13px; line-height: 1.5; }
+.practice {
+  border-top: 1px solid var(--rule);
+  margin-top: 20px;
+  padding-top: 13px;
+  display: flex;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.practice h2 { margin: 0; font-size: 14px; color: var(--accent); }
+.practice p { margin: 0; font-size: 13px; line-height: 1.55; }
+@media screen and (max-width: 610px) {
+  .sheet { margin: 0 auto 12px; padding: 24px 22px; }
+  h1 { font-size: 38px; }
+  .target-title { font-size: 23px; }
+  .panels { display: block; margin-top: 2px; }
+  .panel, .panel:first-child, .panel:last-child {
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 0;
+  }
+  .panel:last-child { border-bottom: 0; }
+}
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  .study-controls { display: none; }
+  html, body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 0; padding: 14mm 14mm 13mm; break-after: page; }
+  .sheet:last-child { break-after: auto; }
+  .masthead { margin-bottom: 18px; }
+  .scene img { max-height: 121.5mm; object-fit: contain; }
+  .masthead, .scene, .panels, .practice { break-inside: avoid; }
+}
+
+.comic-sheet {
+  width: min(100%, 790px);
+  padding: 25px 25px 28px;
+  color: #21362b;
+  background: #faf5e6;
+}
+.comic-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  padding: 0 1px 16px;
+}
+.comic-heading h1 {
+  font-size: clamp(28px, 5.4vw, 48px);
+  letter-spacing: -.035em;
+}
+.comic-subtitle {
+  margin: 5px 0 0;
+  font: italic clamp(16px, 2.7vw, 24px)/1.15 Georgia, "Times New Roman", serif;
+}
+.comic-story {
+  margin: 0 0 2px;
+  color: #7b3327;
+  font-size: 12px;
+  font-weight: 700;
+}
+.annotated-art {
+  position: relative;
+  margin: 0;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.annotated-art img { display: block; width: 100%; height: auto; }
+.comic-arrows, .comic-tags { position: absolute; inset: 0; width: 100%; height: 100%; }
+.comic-arrows { overflow: visible; pointer-events: none; }
+.arrow-outline, .arrow-line { stroke-linecap: round; }
+.arrow-outline { stroke: #fff6df; stroke-width: max(2.6px, .54cqw); }
+.arrow-line { stroke: #23392e; stroke-width: max(1.1px, .31cqw); }
+.comic-tags { margin: 0; padding: 0; list-style: none; }
+.comic-tag {
+  position: absolute;
+  translate: -50% -50%;
+  width: max-content;
+  max-width: 28%;
+  padding: .95cqw 1.5cqw 1.08cqw;
+  border: max(1px, .16cqw) solid #395246;
+  border-radius: .9cqw;
+  background: #fff8e7;
+  box-shadow: 0 max(1px, .28cqw) 0 #23392e38;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.comic-tag strong {
+  display: block;
+  color: #23392e;
+  font: 700 max(12px, 3.05cqw)/1.04 Georgia, "Times New Roman", serif;
+}
+.comic-reading, .comic-gloss { display: block; margin-top: .24em; }
+.comic-reading { color: #405149; font: 500 max(9px, 2cqw)/1.05 system-ui, sans-serif; }
+.comic-gloss { color: #753627; font-size: max(9.5px, 2.2cqw); font-weight: 650; }
+@media screen and (max-width: 610px) {
+  .comic-sheet { padding: 13px 9px 12px; }
+  .comic-heading { padding: 0 3px 10px; gap: 6px 14px; }
+  .comic-story { font-size: 10px; }
+}
+@media print {
+  .comic-sheet { width: 210mm; margin: 0; padding: 10mm 12mm; }
+  .comic-heading, .annotated-art { break-inside: avoid; }
+  .comic-heading { width: 100%; max-width: 183mm; margin-inline: auto; }
+  .comic-heading h1 { font-size: 30pt; }
+  .comic-subtitle { font-size: 15pt; }
+  .annotated-art { max-width: calc(var(--art-ratio) * 242mm); margin-inline: auto; }
+}
+
+/* Colored-pencil annotation style, chosen per card. */
+.soft-comic .comic-heading { display: block; text-align: center; padding-bottom: 12px; }
+.soft-comic .comic-heading h1 { font-size: clamp(25px, 4vw, 38px); }
+.soft-comic .comic-subtitle { font-size: clamp(15px, 2vw, 20px); }
+.soft-comic .comic-story { display: none; }
+.soft-comic .comic-tag {
+  padding: .65cqw 1.05cqw .7cqw;
+  border: 1px solid rgba(255,255,255,.88);
+  border-radius: 1.3cqw;
+  box-shadow: 0 .15cqw .38cqw rgba(63,54,42,.18);
+}
+.soft-comic .comic-tag.tint-0 { background: rgba(224,233,222,.96); }
+.soft-comic .comic-tag.tint-1 { background: rgba(250,231,205,.97); }
+.soft-comic .comic-tag.tint-2 { background: rgba(225,231,240,.97); }
+.soft-comic .comic-tag.tint-3 { background: rgba(242,224,228,.97); }
+.soft-comic .comic-tag strong { color: #243b43; font-size: max(11px, 2.45cqw); }
+.soft-comic .comic-reading { color: #34444a; font-size: max(8px, 1.62cqw); }
+.soft-comic .comic-gloss { color: #3c4040; font-size: max(8px, 1.76cqw); font-weight: 500; }
+.soft-comic .arrow-outline { fill: none; stroke: #fff9ea; stroke-width: max(2px, .42cqw); }
+.soft-comic .arrow-line { fill: none; stroke: #365d72; stroke-width: max(.8px, .18cqw); }
+
+.comic-tag strong:lang(ja), .comic-reading:lang(ja) {
+  font-family: "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
+}
+.comic-tag strong:lang(ko), .comic-reading:lang(ko) {
+  font-family: "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+}
